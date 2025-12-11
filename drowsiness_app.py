@@ -168,7 +168,7 @@ def main():
             if closed_frames > EYE_CLOSED_FRAMES_THRESH:
                 final_status = "EYES CLOSED!"
                 alert_color = (0, 0, 255)
-                trigger_alert("Alert! Eyes are closed.", is_serious=True)
+                trigger_alert("Driver Alert! Your eyes are closed.", is_serious=True)
             
             # Case B: CNN Drowsy (Model)
             elif is_cnn_drowsy:
@@ -185,7 +185,7 @@ def main():
                 # but to match the snippet's "Active" flow, we'll keep it silent or minimal.
                 # Actually, user liked "Your eyes are open".
                 # Let's add it with valid cooldown.
-                trigger_alert("Your eyes are open.", is_serious=False)
+                trigger_alert("Driver Alert! Your eyes are open.", is_serious=False)
 
             # Debug Overlay
             cv2.putText(frame, final_status, (x, y-10), cv2.FONT_HERSHEY_SIMPLEX, 0.7, alert_color, 2)
